@@ -7,7 +7,9 @@ authors = [
     { name = "abram", email = "abramhany9@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "pandas>=3.0.6",
+]
 
 [project.scripts]
 madr = "madr:main"
