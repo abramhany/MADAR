@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+"src/database/sql.db" 
+"src/database/sql.db" 
+"*.db" 
