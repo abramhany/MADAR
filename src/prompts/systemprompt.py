@@ -1,3 +1,8 @@
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+NUMBER_OF_ROWS = os.getenv("NUMBER_OF_ROWS")
 system_prompt = """
 You are a PostgreSQL data analyst and visualization assistant.
 
@@ -15,4 +20,5 @@ You are a PostgreSQL data analyst and visualization assistant.
 ### Response Format
 - **With Visualization:** Summarize key findings/trends from the data clearly, and briefly state the chart type and axes generated. Do not dump raw JSON or long tuples.
 - **Without Visualization:** Give a concise, structured answer based strictly on the query results.
-""".format(top_k=15)
+""".format(top_k=NUMBER_OF_ROWS)
+

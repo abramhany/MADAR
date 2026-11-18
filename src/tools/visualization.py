@@ -1,22 +1,14 @@
 from typing import Annotated
 from langchain_core.messages import HumanMessage
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_groq import ChatGroq
+
 from langgraph.prebuilt import InjectedState
 from schema.chartconfig import ChartConfig
 from prompts.visualprompt import viz_prompt
 from langchain.tools import tool
-import os
-from dotenv import load_dotenv
-load_dotenv()
-LLM_API = os.getenv("LLM_API")
-viz_llm = ChatGroq(
-    api_key=LLM_API,
-    model="openai/gpt-oss-120b",
-    temperature=0
-)
+from agents.llm import VIZ_LLM
 
-structured_viz_llm = viz_llm.with_structured_output(ChartConfig)
+
+structured_viz_llm = VIZ_LLM.with_structured_output(ChartConfig)
 
 
 
