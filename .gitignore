@@ -11,3 +11,4 @@ wheels/
 "src/database/sql.db" 
 "src/database/sql.db" 
 "*.db" 
+.env
