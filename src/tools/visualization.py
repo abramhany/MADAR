@@ -1,3 +1,4 @@
+import re
 from typing import Annotated
 from langchain_core.messages import HumanMessage
 
@@ -9,6 +10,14 @@ from agents.llm import VIZ_LLM
 
 
 structured_viz_llm = VIZ_LLM.with_structured_output(ChartConfig)
+
+
+def is_visualization_requested(question: str) -> bool:
+    return bool(re.search(
+        r"\b(?:visuali[sz](?:e|ation|ations)?|charts?|plots?|graphs?)\b",
+        question,
+        re.IGNORECASE,
+    ))
 
 
 

@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 
 class ChartConfig(BaseModel):
     """Structured configuration for plotting SQL query results."""
-    graph_type: Literal["bar", "line", "scatter", "pie", "histogram"] = Field(
+    graph_type: Literal["bar", "line", "scatter", "pie", "histogram", "none"] = Field(
         description=(
             "The best chart type for the data, or the specific chart type the user requested. "
             "Use 'none' if the data cannot or should not be visualized (e.g., a single scalar value)."

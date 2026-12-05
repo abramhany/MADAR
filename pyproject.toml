@@ -21,10 +21,12 @@ dependencies = [
     "ipykernel>=7.4.0",
     "tabulate>=0.10.0",
     "sqlglot>=30.33.0",
+    "plotly>=7.2.0",
+    "dash>=4.5.2",
 ]
 
 [project.scripts]
-madr = "madr:main"
+madr = "madr.main:main"
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]

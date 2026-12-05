@@ -24,6 +24,7 @@ The demonstrated workflow discovers database tables, inspects relevant schemas, 
 - Supabase/PostgreSQL connection support
 - SQLGlot for SQL validation
 - pandas for result summaries
+- Dash for the interactive SQL analyst dashboard
 - Jupyter notebooks for the provided interactive examples
 
 ## Project Layout
@@ -34,7 +35,10 @@ src/
   database/            PostgreSQL connection pool
   guard/               SQL validation and read-only guardrails
   langgraph_nodes/     LangGraph agent, tool, and routing nodes
-  madr/                Installed package entry point
+  madr/                Dash entry point and dashboard package
+    dashboard/
+      assets/          Dashboard CSS
+      functions/       Graph invocation and chart helpers
   notebooks/           Interactive database and agent examples
   prompts/             Agent and visualization prompts
   schema/              Graph state and chart configuration models
@@ -112,33 +116,21 @@ uv sync --locked
 
 4. Add the environment variables described above to `.env`.
 
-## Run the Agent
+## Run the Dashboard
 
-The executable entry point is [src/madr/main.py](src/madr/main.py). It sends the fixed question `Which departments have the highest revenue?` through the compiled LangGraph and prints the final answer.
-
-From the repository root, run:
+After setup, start the interactive Dash application from the repository root:
 
 ```powershell
-$env:PYTHONPATH="src"
-python src/madr/main.py
+uv run madr
 ```
 
-To run it from an activated environment using the project module:
+Alternatively, with the virtual environment activated:
 
 ```powershell
 python -m madr.main
 ```
 
-The graph invocation also returns extra state such as:
-
-- `table_schema`: inspected table schema
-- `query`: last generated SQL query
-- `query_result`: query rows
-- `query_error`: guardrail or execution error
-- `visual`: structured visualization configuration
-- `messages`: the LangChain conversation and tool messages
-
-To change the question sent to the agent, edit the `HumanMessage` content in [src/madr/main.py](src/madr/main.py). An interactive example is also available in [src/notebooks/graphagent.ipynb](src/notebooks/graphagent.ipynb).
+The dashboard sends user questions to the existing compiled graph in [src/langgraph_nodes/graph_compiled.py](src/langgraph_nodes/graph_compiled.py), then displays the answer, SQL query, results, and any chart configuration returned by that graph. Ask explicitly for a chart, plot, or graph to generate a visualization when the results support one. An interactive notebook example is also available in [src/notebooks/graphagent.ipynb](src/notebooks/graphagent.ipynb).
 
 ## Database Setup Notebook
 
