@@ -36,14 +36,17 @@ src/
   guard/               SQL validation and read-only guardrails
   langgraph_nodes/     LangGraph agent, tool, and routing nodes
   madr/                Dash entry point and dashboard package
+    main.py            Dashboard launcher
     dashboard/
-      assets/          Dashboard CSS
-      functions/       Graph invocation and chart helpers
+      app.py            Dash layout and callbacks
+      assets/           Dashboard CSS
+      functions/        Graph invocation and chart helpers
   notebooks/           Interactive database and agent examples
   prompts/             Agent and visualization prompts
   schema/              Graph state and chart configuration models
   storage/             In-memory storage for large result sets
   tools/               Database, summary, and visualization tools
+docs/screenshots/      Project screenshots for the README
 pyproject.toml         Project dependencies and package metadata
 uv.lock                Reproducible dependency lock file
 ```
@@ -130,7 +133,15 @@ Alternatively, with the virtual environment activated:
 python -m madr.main
 ```
 
-The dashboard sends user questions to the existing compiled graph in [src/langgraph_nodes/graph_compiled.py](src/langgraph_nodes/graph_compiled.py), then displays the answer, SQL query, results, and any chart configuration returned by that graph. Ask explicitly for a chart, plot, or graph to generate a visualization when the results support one. An interactive notebook example is also available in [src/notebooks/graphagent.ipynb](src/notebooks/graphagent.ipynb).
+The dashboard opens at `http://127.0.0.1:8050`. Enter a question and press **Ask** (or press Enter). The question appears in the chat immediately, and the dashboard shows a **Thinking...** indicator while the existing compiled graph in [src/langgraph_nodes/graph_compiled.py](src/langgraph_nodes/graph_compiled.py) processes it. The answer, SQL query, and query results appear in the dashboard when processing finishes.
+
+To see a chart, explicitly ask for one, for example: `Show monthly revenue as a line chart`. A chart is displayed when the query returns data suitable for visualization. An interactive notebook example is also available in [src/notebooks/graphagent.ipynb](src/notebooks/graphagent.ipynb).
+
+## Dashboard Screenshot
+
+Save a screenshot of the dashboard as `docs/screenshots/dashboard.png`. It will appear here:
+
+![MADR dashboard screenshot](docs/screenshots/dashboard.png)
 
 ## Database Setup Notebook
 
