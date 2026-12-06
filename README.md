@@ -1,6 +1,6 @@
-# MADR
+# MADAR
 
-MADR is a Python-based, read-only PostgreSQL data-analysis agent for hotel and hospitality datasets. It uses LangGraph to coordinate an LLM agent, database tools, SQL safety checks, result summaries, and optional data-visualization configuration.
+MADAR is a Python-based, read-only PostgreSQL data-analysis agent for hotel and hospitality datasets. It uses LangGraph to coordinate an LLM agent, database tools, SQL safety checks, result summaries, and optional data-visualization configuration.
 
 The demonstrated workflow discovers database tables, inspects relevant schemas, generates PostgreSQL queries, executes read-only queries, summarizes the returned rows, and creates a structured chart configuration when the user requests a visualization.
 
