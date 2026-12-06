@@ -15,11 +15,28 @@ from .functions import (
 
 app = Dash(
     __name__,
-    title="SQL Analyst",
+    title="MADAR",
     external_stylesheets=[
         "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap"
     ],
 )
+
+
+def activity_indicator():
+    return html.Div(
+        className="activity-indicator",
+        role="status",
+        **{"aria-live": "polite"},
+        children=[
+            html.Span("MADAR is thinking"),
+            html.Span(
+                className="loading-dots",
+                **{"aria-hidden": "true"},
+                children=[html.Span(), html.Span(), html.Span()],
+            ),
+        ],
+    )
+
 
 app.layout = html.Div(className="shell", children=[
     dcc.Store(id="turns", data=[]),
@@ -27,22 +44,24 @@ app.layout = html.Div(className="shell", children=[
     dcc.Store(id="request", data=None),
     dcc.Store(id="completed-request", data=None),
     html.Div(className="rail", children=[
-        html.H1("SQL Analyst"),
+        html.Div(className="chat-header", children=[
+            html.Div("M", className="chat-avatar"),
+            html.Div(className="chat-heading", children=[
+                html.H1("MADAR"),
+                html.P("Ask about your data", className="header-subtitle"),
+            ]),
+        ]),
         html.Div(id="thread", className="thread"),
         html.Div(
             id="thinking-container",
             className="thinking",
-            children=dcc.Loading(
-                html.Span("Thinking...", id="thinking-status"),
-                type="dot",
-                color=TEAL,
-            ),
+            children=activity_indicator(),
             style={"display": "none"},
         ),
         html.Div(className="composer", children=[
             dcc.Input(id="question", type="text", debounce=False, n_submit=0,
-                      placeholder="Ask about your data", autoComplete="off"),
-            html.Button("Ask", id="ask", n_clicks=0),
+                      placeholder="Type a message", autoComplete="off"),
+            html.Button("Send", id="ask", n_clicks=0),
         ]),
     ]),
     html.Main(className="stage", children=[dcc.Loading(html.Div(id="stage"), type="dot", color=TEAL)]),
@@ -51,19 +70,21 @@ app.layout = html.Div(className="shell", children=[
 
 @app.callback(
     Output("request", "data"), Output("question", "value"),
+    Output("thinking-container", "style"),
     Input("ask", "n_clicks"), Input("question", "n_submit"),
     State("question", "value"),
     prevent_initial_call=True,
 )
 def ask(_clicks, _submit, question):
     if not question or not question.strip():
-        return no_update, no_update
-    return {"id": str(uuid4()), "question": question.strip()}, ""
+        return no_update, no_update, no_update
+    return {"id": str(uuid4()), "question": question.strip()}, "", {"display": "block"}
 
 
 @app.callback(
     Output("turns", "data"), Output("selected", "data"),
-    Output("completed-request", "data"), Output("thinking-status", "children"),
+    Output("completed-request", "data"),
+    Output("thinking-container", "style", allow_duplicate=True),
     Input("request", "data"), State("turns", "data"),
     prevent_initial_call=True,
     running=[
@@ -77,17 +98,7 @@ def answer_request(request, turns):
     turns = turns or []
     turn = run_graph(turns, request["question"])
     turns = turns + [turn]
-    return turns, len(turns) - 1, request["id"], "Thinking..."
-
-
-@app.callback(
-    Output("thinking-container", "style"),
-    Input("request", "data"), Input("completed-request", "data"),
-)
-def show_thinking(request, completed_request):
-    if request and request["id"] != completed_request:
-        return {"display": "block"}
-    return {"display": "none"}
+    return turns, len(turns) - 1, request["id"], {"display": "none"}
 
 
 @app.callback(Output("selected", "data", allow_duplicate=True),
@@ -123,8 +134,20 @@ def render_thread(turns, selected, request, completed_request):
     return items
 
 
-@app.callback(Output("stage", "children"), Input("turns", "data"), Input("selected", "data"))
-def render_stage(turns, selected):
+@app.callback(
+    Output("stage", "children"),
+    Input("turns", "data"), Input("selected", "data"),
+    Input("request", "data"), Input("completed-request", "data"),
+)
+def render_stage(turns, selected, request, completed_request):
+    if request and request["id"] != completed_request:
+        return html.Div(className="stage-thinking", children=[
+            activity_indicator(),
+            html.P(
+                "Searching your data and preparing the results.",
+                className="note",
+            ),
+        ])
     if not turns or selected is None:
         return html.P("Your chart and data will show up here.", className="note")
     t = turns[selected]

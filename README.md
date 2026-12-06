@@ -133,7 +133,7 @@ Alternatively, with the virtual environment activated:
 python -m madr.main
 ```
 
-The dashboard opens at `http://127.0.0.1:8050`. Enter a question and press **Ask** (or press Enter). The question appears in the chat immediately, and the dashboard shows a **Thinking...** indicator while the existing compiled graph in [src/langgraph_nodes/graph_compiled.py](src/langgraph_nodes/graph_compiled.py) processes it. The answer, SQL query, and query results appear in the dashboard when processing finishes.
+The MADAR dashboard opens at `http://127.0.0.1:8050`. Enter a question and press **Send** (or press Enter). The question appears in the chat immediately, and an animated **MADAR is thinking** indicator stays visible while the existing compiled graph in [src/langgraph_nodes/graph_compiled.py](src/langgraph_nodes/graph_compiled.py) processes it. The answer, SQL query, and query results appear in the dashboard when processing finishes.
 
 To see a chart, explicitly ask for one, for example: `Show monthly revenue as a line chart`. A chart is displayed when the query returns data suitable for visualization. An interactive notebook example is also available in [src/notebooks/graphagent.ipynb](src/notebooks/graphagent.ipynb).
 
