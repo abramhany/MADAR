@@ -1,4 +1,4 @@
-"""Start the MADR Dash application."""
+"""Start the MADAR Dash application."""
 
 from .dashboard.app import app
 

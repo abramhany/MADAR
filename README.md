@@ -1,8 +1,11 @@
-# MADAR
+# MADAR [Multi-Agent Data Active Retriever]
 
 MADAR is a Python-based, read-only PostgreSQL data-analysis agent for hotel and hospitality datasets. It uses LangGraph to coordinate an LLM agent, database tools, SQL safety checks, result summaries, and optional data-visualization configuration.
 
 The demonstrated workflow discovers database tables, inspects relevant schemas, generates PostgreSQL queries, executes read-only queries, summarizes the returned rows, and creates a structured chart configuration when the user requests a visualization.
+
+A conversational AI agent connected directly to the company's SQL or PostgreSQL servers,The Agent dynamically determines tool routing until a comprehensive answer is achieved, strictly utilizing a 3-attempt retry policy for errors.
+
 
 ## Features
 

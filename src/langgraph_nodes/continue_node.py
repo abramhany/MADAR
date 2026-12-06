@@ -1,7 +1,7 @@
 
 from langgraph.graph import END
 def should_continue(state: dict):
-    """Decide if we should continue the loop or stop based upon whether the LLM made a tool call"""
+    """Decide if we should continue the loop or stop based on whether the LLM made a tool call"""
 
     messages = state["messages"]
     last_message = messages[-1]
