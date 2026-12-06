@@ -24,6 +24,7 @@ The demonstrated workflow discovers database tables, inspects relevant schemas, 
 - Supabase/PostgreSQL connection support
 - SQLGlot for SQL validation
 - pandas for result summaries
+- Dash for the interactive SQL analyst dashboard
 - Jupyter notebooks for the provided interactive examples
 
 ## Project Layout
@@ -34,12 +35,18 @@ src/
   database/            PostgreSQL connection pool
   guard/               SQL validation and read-only guardrails
   langgraph_nodes/     LangGraph agent, tool, and routing nodes
-  madr/                Installed package entry point
+  madr/                Dash entry point and dashboard package
+    main.py            Dashboard launcher
+    dashboard/
+      app.py            Dash layout and callbacks
+      assets/           Dashboard CSS
+      functions/        Graph invocation and chart helpers
   notebooks/           Interactive database and agent examples
   prompts/             Agent and visualization prompts
   schema/              Graph state and chart configuration models
   storage/             In-memory storage for large result sets
   tools/               Database, summary, and visualization tools
+docs/screenshots/      Project screenshots for the README
 pyproject.toml         Project dependencies and package metadata
 uv.lock                Reproducible dependency lock file
 ```
@@ -112,33 +119,29 @@ uv sync --locked
 
 4. Add the environment variables described above to `.env`.
 
-## Run the Agent
+## Run the Dashboard
 
-The executable entry point is [src/madr/main.py](src/madr/main.py). It sends the fixed question `Which departments have the highest revenue?` through the compiled LangGraph and prints the final answer.
-
-From the repository root, run:
+After setup, start the interactive Dash application from the repository root:
 
 ```powershell
-$env:PYTHONPATH="src"
-python src/madr/main.py
+uv run madr
 ```
 
-To run it from an activated environment using the project module:
+Alternatively, with the virtual environment activated:
 
 ```powershell
 python -m madr.main
 ```
 
-The graph invocation also returns extra state such as:
+The MADAR dashboard opens at `http://127.0.0.1:8050`. Enter a question and press **Send** (or press Enter). The question appears in the chat immediately, and an animated **MADAR is thinking** indicator stays visible while the existing compiled graph in [src/langgraph_nodes/graph_compiled.py](src/langgraph_nodes/graph_compiled.py) processes it. The answer, SQL query, and query results appear in the dashboard when processing finishes.
 
-- `table_schema`: inspected table schema
-- `query`: last generated SQL query
-- `query_result`: query rows
-- `query_error`: guardrail or execution error
-- `visual`: structured visualization configuration
-- `messages`: the LangChain conversation and tool messages
+To see a chart, explicitly ask for one, for example: `Show monthly revenue as a line chart`. A chart is displayed when the query returns data suitable for visualization. An interactive notebook example is also available in [src/notebooks/graphagent.ipynb](src/notebooks/graphagent.ipynb).
 
-To change the question sent to the agent, edit the `HumanMessage` content in [src/madr/main.py](src/madr/main.py). An interactive example is also available in [src/notebooks/graphagent.ipynb](src/notebooks/graphagent.ipynb).
+## Dashboard Screenshot
+
+Save a screenshot of the dashboard as `docs/screenshots/dashboard.png`. It will appear here:
+
+![MADR dashboard screenshot](docs/screenshots/dashboard.png)
 
 ## Database Setup Notebook
 

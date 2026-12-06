@@ -68,7 +68,7 @@ def sql_db_query(query: str) -> list[dict] | str:
     with POOL.connection() as conn:
         cursor = conn.cursor(row_factory=dict_row)
         try :
-            cursor.execute(query)
+            cursor.execute(safe_sql)
             res = cursor.fetchall()
             cursor.close()
         except Exception as e:
